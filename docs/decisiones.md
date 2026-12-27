@@ -1,0 +1,85 @@
+# Decisiones
+
+Qué se decidió, cuándo y por qué. Sirve para no volver a discutir a ciegas lo ya decidido: quien quiera cambiar algo sabe qué razones tiene que rebatir.
+
+Cada decisión dice qué se eligió, por qué y qué se descartó. Si una decisión cambia, se reescribe su entrada con la fecha nueva; aquí solo está lo vigente.
+
+## Producto
+
+### Una app para dos personas de un mismo hogar (27-12-2026)
+
+Apunta cosas de casa que hoy dependen de la memoria. Lo que cambia una persona lo ve la otra. Tiene que ser sencilla, gratuita y de código abierto, con los datos fuera del repo.
+
+### Varios apartados en una sola app (27-12-2026)
+
+Cada apartado (compra, compras grandes, pedidos, productos probados, regalos, mejoras, datos de casa) es un módulo independiente sobre una base común. Añadir uno no toca los demás.
+
+### Orden de construcción (27-12-2026)
+
+Esqueleto, mejoras, compra, productos probados, pedidos, compras grandes, regalos y datos de casa. «Mejoras» va primero porque es el módulo más simple y sirve para estrenar la base común.
+
+## Tecnología
+
+### Web instalable (PWA) en vez de app nativa (27-12-2026)
+
+- **Por qué:** una sola base de código para Android, iPhone y ordenador; se actualiza sola; no pasa por tiendas ni cuotas.
+- **Descartado:** nativa solo para Android. Ganaba widget, avisos locales y sincronización con la app cerrada, pero perdía la actualización automática, el ordenador y el iPhone.
+
+### Supabase para datos, usuarios y fotos (27-12-2026)
+
+- **Por qué:** su plan gratuito cubre una base Postgres, usuarios, ficheros y tiempo real, y los permisos por fila permiten que el código sea público sin exponer datos.
+- **Descartado:** guardar la base de datos en el propio móvil con copias periódicas. Queda como posible evolución: una copia completa en cada móvil con Supabase de punto de encuentro.
+
+### React + TypeScript + Vite (27-12-2026)
+
+- **Por qué:** es la combinación más documentada para una web de este tamaño, y Vite da la compilación y el plugin de PWA sin configuración propia.
+
+### Oxlint y TypeScript 7 (27-12-2026)
+
+- **Por qué:** es lo que genera hoy la plantilla oficial de Vite, y deja todas las piezas en su última versión.
+- **Descartado:** ESLint con `typescript-eslint`, que en esa fecha solo admitía TypeScript por debajo de 6.1.
+
+### Sin librería visual hasta que haya diseño (27-12-2026)
+
+No se añade ninguna librería de componentes ni de estilos hasta decidir el diseño.
+
+### Cloudflare Pages para publicar (27-12-2026)
+
+- **Por qué:** gratis, con HTTPS y una URL de prueba por cada rama, que es lo que hace falta para probar la instalación en el móvil.
+
+## Datos
+
+### Tablas preparadas para sincronizar (27-12-2026)
+
+Todo cuelga de un hogar. Cada tabla lleva permisos por fila, `id` UUID creado en el cliente, `updated_at` y `deleted_at` (borrado suave). El servidor es la fuente de verdad y lo local es caché.
+
+- **Por qué:** permite leer sin conexión desde el principio y añadir escritura sin conexión más adelante sin rehacer las tablas.
+
+### Sin conexión: leer desde el principio, escribir se decidirá (27-12-2026)
+
+La lectura sin conexión entra desde el principio. Si también se puede marcar y editar sin conexión se decidirá después de usar de verdad la lista de la compra.
+
+## Repo
+
+### Código público, datos privados (27-12-2026)
+
+En el repo no entran secretos, datos reales, fotos ni nombres de personas.
+
+### Licencia MIT (27-12-2026)
+
+- **Por qué:** corta y permisiva; cualquiera puede copiar el código y cambiarlo en su copia.
+- **Descartado:** AGPL-3.0, que obliga a publicar los cambios a quien lo ofrezca modificado.
+
+### Idiomas (27-12-2026)
+
+Código y tablas en inglés; interfaz, documentación y commits en español.
+
+### Documentación dentro del repo (27-12-2026)
+
+`docs/arquitectura.md`, este documento y una ficha por módulo junto a su código. Los documentos dicen solo lo vigente y se actualizan en el mismo cambio que los altera.
+
+- **Por qué:** cualquier persona o agente de IA tiene que poder entender cada parte sin preguntar.
+
+### Diseño en artefactos de Claude, doble (27-12-2026)
+
+Los diseños se hacen en artefactos de Claude, no en Figma, y cada pantalla se diseña para escritorio y para móvil.
