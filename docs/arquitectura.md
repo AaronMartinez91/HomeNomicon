@@ -78,9 +78,14 @@ Los tests de una regla viven junto a su código, dentro de `src/`. En `tests/` s
 
 ## Comprobaciones automáticas
 
-`.github/workflows/ci.yml` le dice a GitHub que, en cada PR y en cada cambio que llega a `main`, instale el proyecto en una máquina limpia y pase lo mismo que se pasa a mano: `npm run lint`, `npm run typecheck`, `npm test` y `npm run build`. Usa la versión de Node que dice `.nvmrc`.
+`.github/workflows/ci.yml` le dice a GitHub que, en cada PR y en cada cambio que llega a `main`, instale el proyecto en una máquina limpia y pase lo mismo que se pasa a mano. Son dos trabajos, y los dos usan la versión de Node que dice `.nvmrc`:
 
-`main` está protegida: no admite subidas directas ni borrados, y una PR solo se puede mezclar con las comprobaciones en verde.
+| Trabajo    | Qué pasa                                                                                             |
+| ---------- | ---------------------------------------------------------------------------------------------------- |
+| `code`     | `npm run lint`, `npm run typecheck`, `npm test` y `npm run build`                                    |
+| `database` | Arranca la copia local de Supabase (solo la base y el servicio de usuarios) y pasa `npm run test:db` |
+
+`main` está protegida: no admite subidas directas ni borrados, y una PR solo se puede mezclar con los dos trabajos en verde.
 
 ## Decidido y todavía sin construir
 

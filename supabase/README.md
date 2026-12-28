@@ -27,6 +27,8 @@ Todos necesitan Docker encendido.
 
 La CLI trabaja siempre contra la copia local. Solo toca un proyecto real de Supabase si se le pasa `--remote`.
 
+Los tests de `tests/` pasan también en cada PR: el trabajo `database` de `.github/workflows/ci.yml` arranca una copia local en la máquina de GitHub.
+
 ## Servicios apagados
 
 Para no cargar el PC, `config.jsonc` solo arranca lo que se usa: la base, los usuarios, la API y el panel. Están apagados el tiempo real (`realtime`), los ficheros (`storage`), las funciones de servidor (`edge_runtime`), el registro de actividad (`analytics`) y el correo de pruebas (`local_smtp`). Cada uno se enciende en el cambio que lo necesite.

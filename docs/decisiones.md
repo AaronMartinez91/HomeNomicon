@@ -112,7 +112,7 @@ Los diseños se hacen en artefactos de Claude, no en Figma, y cada pantalla se d
 
 ### Comprobaciones automáticas y `main` protegida (28-12-2026)
 
-GitHub pasa lint, tipos, tests y compilación en cada PR. A `main` solo se llega por PR y con esas comprobaciones en verde; no admite subidas directas.
+GitHub pasa lint, tipos, tests, compilación y los tests de la base de datos en cada PR. A `main` solo se llega por PR y con esas comprobaciones en verde; no admite subidas directas. Cada PR entra como un solo commit y no necesita la aprobación de otra persona.
 
-- **Por qué:** lo que se publica sale de `main`, así que lo que entra tiene que estar comprobado en una máquina limpia y no solo en el PC de quien lo escribió.
-- **Descartado:** cumplir la norma a mano, sin que GitHub la exija.
+- **Por qué:** lo que se publica sale de `main`, así que lo que entra tiene que estar comprobado en una máquina limpia y no solo en el PC de quien lo escribió. Los tests de la base van incluidos porque son los que vigilan los permisos por fila.
+- **Descartado:** cumplir la norma a mano, sin que GitHub la exija; pasar los tests de la base solo en el PC; exigir una aprobación, porque quienes mantienen el repo trabajan juntos.

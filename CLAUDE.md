@@ -47,7 +47,7 @@ HomeNomicon: web instalable para dos personas que apunta cosas del hogar. Proyec
 ## Después de cada cambio
 
 - `npm run lint`, `npm run typecheck` y `npm test`, los tres en verde.
-- Si el cambio toca `supabase/`: además `npm run test:db` en verde, y `npm run db:types` si cambia alguna tabla. Los dos necesitan la copia local arrancada.
+- Si el cambio toca `supabase/`: además `npm run test:db` en verde, y `npm run db:types` si cambia alguna tabla. Los dos necesitan la copia local arrancada. `test:db` pasa también en cada PR.
 
 ## Git
 
