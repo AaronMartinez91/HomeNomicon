@@ -29,7 +29,7 @@ HomeNomicon: web instalable para dos personas que apunta cosas del hogar. Proyec
 ## Documentación
 
 - El repo se explica solo: cualquier persona o agente tiene que poder entender cada parte sin preguntar. Antes de tocar una parte, lee su documento.
-- `docs/arquitectura.md`: cómo funciona el conjunto hoy. `docs/decisiones.md`: qué se decidió, cuándo y por qué.
+- `docs/arquitectura.md`: cómo funciona el conjunto hoy. `docs/decisiones.md`: qué se decidió, cuándo y por qué. `supabase/README.md`: la base de datos.
 - Cada módulo tiene su ficha junto al código, `src/modules/<modulo>/<modulo>.docs.md`, y el núcleo la suya, `src/core/core.docs.md`: para qué sirve, cómo se usa, qué pasa por detrás, datos (tablas que usa y qué no usar), decisiones vigentes y trampas.
 - Los documentos dicen solo lo vigente. Si un cambio altera lo que dice uno, se actualiza en el mismo cambio. Un test comprueba que cada módulo tiene su ficha.
 
@@ -37,14 +37,17 @@ HomeNomicon: web instalable para dos personas que apunta cosas del hogar. Proyec
 
 - Los diseños se hacen en artefactos de Claude, no en Figma, y siempre dobles: escritorio y móvil.
 
-## Datos (27-12-2026)
+## Datos (28-12-2026)
 
 - Todo cuelga de un hogar. Toda tabla nace con permisos por fila (RLS), `id` UUID creado en el cliente, `updated_at` y `deleted_at` (borrado suave).
 - El servidor es la fuente de verdad; lo local es caché.
+- La base solo cambia con migraciones en `supabase/migrations/`. Las reglas de toda tabla y los comandos están en `supabase/README.md`: léelo antes de tocar la base.
+- Se desarrolla contra la copia local de Supabase. La CLI no se usa con `--remote` salvo petición expresa de quien manda en el repo.
 
 ## Después de cada cambio
 
 - `npm run lint`, `npm run typecheck` y `npm test`, los tres en verde.
+- Si el cambio toca `supabase/`: además `npm run test:db` en verde, y `npm run db:types` si cambia alguna tabla. Los dos necesitan la copia local arrancada. `test:db` pasa también en cada PR.
 
 ## Git
 

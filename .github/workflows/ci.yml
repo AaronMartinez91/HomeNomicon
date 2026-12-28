@@ -26,3 +26,16 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+
+  database:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      # Solo la base y el servicio de usuarios: los tests no usan el panel ni la API.
+      - run: npx supabase start -x studio,postgres-meta,kong,postgrest
+      - run: npm run test:db

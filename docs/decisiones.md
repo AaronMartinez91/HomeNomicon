@@ -59,6 +59,32 @@ Todo cuelga de un hogar. Cada tabla lleva permisos por fila, `id` UUID creado en
 
 La lectura sin conexión entra desde el principio. Si también se puede marcar y editar sin conexión se decidirá después de usar de verdad la lista de la compra.
 
+### Base de desarrollo en local (28-12-2026)
+
+Se desarrolla contra una copia local de Supabase en Docker, que se reconstruye entera desde `supabase/migrations/` y `supabase/seed.sql`. Solo arrancan los servicios que se usan.
+
+- **Por qué:** los cambios de tablas se prueban sin tocar datos reales, y cualquiera que copie el repo tiene la misma base con dos comandos.
+- **Descartado:** crear ya el proyecto real. Sin app publicada nadie lo usaría, y los proyectos gratuitos se pausan tras una semana con poca actividad.
+
+### Registro cerrado y entrada con contraseña (28-12-2026)
+
+No hay registro: los usuarios, el hogar y sus miembros se crean a mano. Se entra con correo y contraseña.
+
+- **Por qué:** la app es para un hogar concreto. Con el registro cerrado, la clave pública que lleva la app no sirve para crear cuentas.
+- **Descartado:** el enlace por correo, que depende de que el correo llegue, y la cuenta de Google, que obliga a dar de alta la app en otro servicio.
+
+### Permisos explícitos y una función común para el hogar (28-12-2026)
+
+Cada tabla quita todos los permisos a quien no ha entrado y a quien sí, y concede solo los que la app necesita. Las políticas de permisos por fila preguntan por el hogar con `private.my_household_ids()`.
+
+- **Por qué:** no depende de los permisos que Supabase dé por defecto a las tablas nuevas, y la regla «¿es de mi hogar?» está escrita una sola vez.
+
+### Tests de la base aparte de los del código (28-12-2026)
+
+Los permisos por fila se comprueban con tests dentro de la base (`npm run test:db`), que necesitan Docker. `npm test` sigue sin necesitarlo.
+
+- **Por qué:** que cada hogar vea solo lo suyo es lo que permite que el código sea público; tiene que vigilarlo un test. Separarlos deja las comprobaciones rápidas sin dependencias.
+
 ## Repo
 
 ### Código público, datos privados (27-12-2026)
@@ -86,7 +112,7 @@ Los diseños se hacen en artefactos de Claude, no en Figma, y cada pantalla se d
 
 ### Comprobaciones automáticas y `main` protegida (28-12-2026)
 
-GitHub pasa lint, tipos, tests y compilación en cada PR. A `main` solo se llega por PR y con esas comprobaciones en verde; no admite subidas directas.
+GitHub pasa lint, tipos, tests, compilación y los tests de la base de datos en cada PR. A `main` solo se llega por PR y con esas comprobaciones en verde; no admite subidas directas. Cada PR entra como un solo commit y no necesita la aprobación de otra persona.
 
-- **Por qué:** lo que se publica sale de `main`, así que lo que entra tiene que estar comprobado en una máquina limpia y no solo en el PC de quien lo escribió.
-- **Descartado:** cumplir la norma a mano, sin que GitHub la exija.
+- **Por qué:** lo que se publica sale de `main`, así que lo que entra tiene que estar comprobado en una máquina limpia y no solo en el PC de quien lo escribió. Los tests de la base van incluidos porque son los que vigilan los permisos por fila.
+- **Descartado:** cumplir la norma a mano, sin que GitHub la exija; pasar los tests de la base solo en el PC; exigir una aprobación, porque quienes mantienen el repo trabajan juntos.
