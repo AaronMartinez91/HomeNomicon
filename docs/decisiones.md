@@ -83,3 +83,10 @@ Código y tablas en inglés; interfaz, documentación y commits en español.
 ### Diseño en artefactos de Claude, doble (27-12-2026)
 
 Los diseños se hacen en artefactos de Claude, no en Figma, y cada pantalla se diseña para escritorio y para móvil.
+
+### Comprobaciones automáticas y `main` protegida (28-12-2026)
+
+GitHub pasa lint, tipos, tests y compilación en cada PR. A `main` solo se llega por PR y con esas comprobaciones en verde; no admite subidas directas.
+
+- **Por qué:** lo que se publica sale de `main`, así que lo que entra tiene que estar comprobado en una máquina limpia y no solo en el PC de quien lo escribió.
+- **Descartado:** cumplir la norma a mano, sin que GitHub la exija.
