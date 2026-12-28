@@ -4,7 +4,7 @@ Lo necesario para arrancar el proyecto en un PC nuevo. Si un cambio añade una v
 
 ## Qué hace falta
 
-- Node 22.12 o superior y npm. Se desarrolla con Node 26 LTS.
+- Node 22.12 o superior y npm. Se desarrolla con Node 26 LTS; la versión que usan las comprobaciones automáticas está en `.nvmrc`.
 - Git.
 
 ## Arranque

@@ -7,7 +7,8 @@ El proyecto está empezando: por ahora solo existe el esqueleto.
 ## Estado
 
 - [x] Esqueleto: React + TypeScript + Vite, instalable, con formato, lint y tests.
-- [ ] Publicación y comprobaciones automáticas.
+- [x] Comprobaciones automáticas en cada PR.
+- [ ] Publicación.
 - [ ] Datos y usuarios con Supabase.
 - [ ] Módulos: mejoras, compra, probados, pedidos, compras grandes, regalos, datos de casa.
 

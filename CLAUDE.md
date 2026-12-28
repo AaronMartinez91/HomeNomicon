@@ -48,5 +48,5 @@ HomeNomicon: web instalable para dos personas que apunta cosas del hogar. Proyec
 
 ## Git
 
-- `main` es lo publicado. Una rama por cambio, con PR aunque trabaje uno solo: la PR pasa las comprobaciones y da la URL de prueba para el móvil.
+- `main` es lo publicado y está protegida: no admite subidas directas. Una rama por cambio, con PR aunque trabaje uno solo: la PR pasa las comprobaciones (`.github/workflows/ci.yml`) y da la URL de prueba para el móvil.
 - Commits `tipo(zona): qué cambia`, con `feat`, `fix`, `refactor`, `style`, `perf`, `docs` o `test`. Sin `chore`.

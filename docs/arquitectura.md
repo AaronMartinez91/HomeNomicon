@@ -53,9 +53,14 @@ Los tests de una regla viven junto a su código, dentro de `src/`. En `tests/` s
 - aparece un fichero `index.ts` o `index.tsx` dentro de `src/`;
 - existe `src/core/` sin `core.docs.md`, o un módulo sin su `<modulo>.docs.md`.
 
+## Comprobaciones automáticas
+
+`.github/workflows/ci.yml` le dice a GitHub que, en cada PR y en cada cambio que llega a `main`, instale el proyecto en una máquina limpia y pase lo mismo que se pasa a mano: `npm run lint`, `npm run typecheck`, `npm test` y `npm run build`. Usa la versión de Node que dice `.nvmrc`.
+
+`main` está protegida: no admite subidas directas ni borrados, y una PR solo se puede mezclar con las comprobaciones en verde.
+
 ## Decidido y todavía sin construir
 
 - **Datos:** Supabase (Postgres, usuarios, ficheros y tiempo real). Todo cuelga de un hogar; cada tabla lleva permisos por fila, `id` UUID creado en el cliente, `updated_at` y `deleted_at`. El servidor es la fuente de verdad y lo local es caché.
 - **Estructura:** núcleo y módulos. Un módulo no importa de otro.
 - **Publicación:** Cloudflare Pages, con una URL de prueba por cada rama.
-- **Comprobaciones automáticas** en cada PR: lint, tipos y tests.
