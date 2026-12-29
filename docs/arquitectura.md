@@ -4,7 +4,7 @@ Cómo funciona HomeNomicon hoy. Este documento dice solo lo vigente: si un cambi
 
 ## Qué hay hoy
 
-Una app instalable con una puerta: se entra con correo y contraseña y la app enseña el nombre del hogar de quien ha entrado. Detrás hay una base de datos con hogares, miembros y permisos por fila. No hay módulos todavía, y la base solo existe como copia local de desarrollo: no hay nada publicado.
+Una app instalable con una puerta: se entra con correo y contraseña y la app enseña el nombre del hogar de quien ha entrado. Detrás hay una base de datos con hogares, miembros y permisos por fila. La web se publica sola en Cloudflare cada vez que cambia `main`. No hay módulos todavía.
 
 ## Piezas
 
@@ -17,6 +17,7 @@ Una app instalable con una puerta: se entra con correo y contraseña y la app en
 | Supabase          | Base de datos Postgres, usuarios y API                    | `supabase/`                       |
 | `supabase-js`     | El cliente con el que la app habla con Supabase           | `src/core/supabase.ts`            |
 | CLI de Supabase   | Copia local en Docker, migraciones, tests de base y tipos | `supabase/config.jsonc`           |
+| Cloudflare        | Compila y sirve en internet lo que hay en `main`          | `wrangler.jsonc` y su panel       |
 | Oxlint            | Revisión del código                                       | `.oxlintrc.json`                  |
 | Prettier          | Formato: sin punto y coma, comillas simples               | `.prettierrc.json`                |
 | Vitest            | Tests del código                                          | bloque `test` de `vite.config.ts` |
@@ -37,6 +38,8 @@ El service worker solo existe en la versión compilada (`npm run build` y `npm r
 
 Todo cuelga de un hogar. El detalle de las reglas y los comandos está en [supabase/README.md](../supabase/README.md).
 
+Hay dos bases con las mismas tablas: la copia local, para desarrollar y pasar los tests, y el proyecto real de Supabase, que es el que usa la web publicada.
+
 | Tabla               | Qué guarda                        |
 | ------------------- | --------------------------------- |
 | `households`        | Los hogares                       |
@@ -46,7 +49,7 @@ Todo cuelga de un hogar. El detalle de las reglas y los comandos está en [supab
 - **Permisos por fila:** cada tabla solo deja leer las filas del hogar de quien pregunta. Lo decide la función `private.my_household_ids()`, que devuelve los hogares de la sesión; todas las políticas la usan.
 - **Sin sesión no se lee nada**, y desde la app no se puede crear, cambiar ni borrar hogares ni miembros.
 - **La clave que lleva la app es pública** por diseño: va dentro del código que se descarga el navegador. Lo que protege los datos son los permisos por fila y el registro cerrado.
-- **Cambios en la base:** solo con ficheros de migración en `supabase/migrations/`.
+- **Cambios en la base:** solo con ficheros de migración en `supabase/migrations/`. En la copia local los aplica la CLI; en el proyecto real se aplican a mano.
 
 ## Instalación como app
 
@@ -87,10 +90,27 @@ Los tests de una regla viven junto a su código, dentro de `src/`. En `tests/` s
 
 `main` está protegida: no admite subidas directas ni borrados, y una PR solo se puede mezclar con los dos trabajos en verde.
 
+## Publicación
+
+Cloudflare está conectado al repo (Workers Builds) y publica sin que nadie lance nada:
+
+| Cuándo                      | Qué hace Cloudflare                               | Resultado                               |
+| --------------------------- | ------------------------------------------------- | --------------------------------------- |
+| Llega un cambio a `main`    | Instala, `npm run build` y `npx wrangler deploy`  | La web publicada pasa a esa versión     |
+| Se sube cualquier otra rama | Instala, `npm run build` y `npx wrangler preview` | Una URL de prueba, que escribe en la PR |
+
+- **Qué se sirve:** solo los ficheros de `dist/`. No hay código de servidor.
+- **`wrangler.jsonc`:** dice qué carpeta se sirve y que cualquier dirección que no sea un fichero devuelve `index.html`. Su `name` tiene que ser el mismo que el del proyecto en Cloudflare, o la compilación falla.
+- **Variables:** `VITE_SUPABASE_URL` y `VITE_SUPABASE_PUBLISHABLE_KEY` están puestas en Cloudflare como variables de compilación, con los valores del proyecto real de Supabase. Vite las incrusta en el código al compilar. No están en el repo.
+- **Versión de Node:** la de `.nvmrc`, la misma que usan las comprobaciones automáticas.
+- **Lo que no está en el repo:** la conexión con GitHub, los comandos y las variables viven en el panel de Cloudflare.
+- **Las URL de prueba son públicas y usan la base real:** no hay otra. Sin cuenta no se pasa de la pantalla de entrada.
+
+Para validar `wrangler.jsonc` sin publicar: `npm run build` y después `npx wrangler deploy --dry-run`.
+
 ## Decidido y todavía sin construir
 
-- **Base real:** un proyecto de Supabase en internet, con copia nocturna.
+- **Copia nocturna** de la base real.
 - **Fotos y tiempo real:** con el primer módulo que los necesite. Sus servicios están apagados en la copia local.
 - **Lectura de datos sin conexión:** con el primer módulo.
 - **Estructura:** módulos sobre el núcleo. Un módulo no importa de otro.
-- **Publicación:** Cloudflare Pages, con una URL de prueba por cada rama.

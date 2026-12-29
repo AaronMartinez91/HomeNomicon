@@ -43,9 +43,19 @@ Esqueleto, mejoras, compra, productos probados, pedidos, compras grandes, regalo
 
 No se añade ninguna librería de componentes ni de estilos hasta decidir el diseño.
 
-### Cloudflare Pages para publicar (27-12-2026)
+### Cloudflare Workers para publicar (29-12-2026)
+
+La web son ficheros estáticos servidos por Cloudflare Workers, y Workers Builds los compila y publica desde GitHub.
 
 - **Por qué:** gratis, con HTTPS y una URL de prueba por cada rama, que es lo que hace falta para probar la instalación en el móvil.
+- **Descartado:** Cloudflare Pages, que era la elección del 27-12-2026. La propia documentación de Cloudflare manda a Workers los proyectos nuevos conectados a GitHub.
+
+### Publicar antes de construir los módulos (29-12-2026)
+
+La publicación se monta con la app todavía vacía: una pantalla de entrada y el nombre del hogar.
+
+- **Por qué:** un móvil solo instala la app desde una dirección con HTTPS, así que es la única forma de probar cada módulo donde se va a usar. Y un fallo de publicación se arregla mejor con cuatro ficheros que con seis módulos.
+- **Descartado:** publicar al final. Lo que se ve mientras tanto es una pantalla de entrada sin diseño, que sin cuenta no deja pasar.
 
 ## Datos
 
@@ -64,7 +74,15 @@ La lectura sin conexión entra desde el principio. Si también se puede marcar y
 Se desarrolla contra una copia local de Supabase en Docker, que se reconstruye entera desde `supabase/migrations/` y `supabase/seed.sql`. Solo arrancan los servicios que se usan.
 
 - **Por qué:** los cambios de tablas se prueban sin tocar datos reales, y cualquiera que copie el repo tiene la misma base con dos comandos.
-- **Descartado:** crear ya el proyecto real. Sin app publicada nadie lo usaría, y los proyectos gratuitos se pausan tras una semana con poca actividad.
+- **Descartado:** desarrollar contra el proyecto real.
+
+### En la base real, las migraciones se aplican a mano (29-12-2026)
+
+El proyecto real de Supabase recibe cada migración a mano, en su editor de SQL, de quien mantiene el repo. Supabase no está conectado a GitHub y la CLI no se usa contra él.
+
+- **Por qué:** lo que cambia la base con los datos de verdad lo lee una persona antes de aplicarlo.
+- **Descartado:** que Supabase aplique solo las migraciones al llegar a `main`, y `supabase db push`.
+- **Consecuencia:** Supabase no guarda el historial de migraciones aplicadas. Si algún día se usa `db push`, antes hay que marcar las ya aplicadas con `supabase migration repair --status applied`.
 
 ### Registro cerrado y entrada con contraseña (28-12-2026)
 

@@ -27,6 +27,10 @@ Todos necesitan Docker encendido.
 
 La CLI trabaja siempre contra la copia local. Solo toca un proyecto real de Supabase si se le pasa `--remote`.
 
+## La base real
+
+La web publicada usa un proyecto real de Supabase con estas mismas tablas. Cada migración se le aplica a mano, en su editor de SQL; `seed.sql` y los tests no se aplican nunca ahí. El porqué y lo que implica están en [docs/decisiones.md](../docs/decisiones.md).
+
 Los tests de `tests/` pasan también en cada PR: el trabajo `database` de `.github/workflows/ci.yml` arranca una copia local en la máquina de GitHub.
 
 ## Servicios apagados

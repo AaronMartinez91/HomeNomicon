@@ -8,14 +8,14 @@ El proyecto está empezando: por ahora se puede entrar con un usuario y ver a qu
 
 - [x] Esqueleto: React + TypeScript + Vite, instalable, con formato, lint y tests.
 - [x] Comprobaciones automáticas en cada PR.
-- [x] Usuarios, hogar y permisos por fila con Supabase, en una copia local.
-- [ ] Publicación.
-- [ ] Base de datos real y copia nocturna.
+- [x] Usuarios, hogar y permisos por fila con Supabase.
+- [x] Publicación automática en Cloudflare, con una URL de prueba por PR.
+- [ ] Copia nocturna de la base de datos.
 - [ ] Módulos: mejoras, compra, probados, pedidos, compras grandes, regalos, datos de casa.
 
 ## Cómo arrancarlo
 
-Hacen falta Node 22.12 o superior y Docker. Los pasos, los comandos y las variables de entorno están en [ONBOARDING.md](ONBOARDING.md).
+Hacen falta Node 22.19 o superior y Docker. Los pasos, los comandos y las variables de entorno están en [ONBOARDING.md](ONBOARDING.md).
 
 ## Documentación
 
