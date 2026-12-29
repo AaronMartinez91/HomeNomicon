@@ -4,7 +4,7 @@ Lo necesario para arrancar el proyecto en un PC nuevo. Si un cambio añade una v
 
 ## Qué hace falta
 
-- Node 22.12 o superior y npm. Se desarrolla con Node 26 LTS; la versión que usan las comprobaciones automáticas está en `.nvmrc`.
+- Node 22.19 o superior y npm. Se desarrolla con Node 26 LTS; la versión que usan las comprobaciones automáticas está en `.nvmrc`.
 - Git.
 - Docker (en Windows, Docker Desktop), encendido: la base de datos de desarrollo es una copia local de Supabase que corre dentro.
 
@@ -54,6 +54,16 @@ Se listan por nombre, nunca por valor. Van en `.env.local`, que no se sube.
 | `VITE_SUPABASE_PUBLISHABLE_KEY` | La clave publicable de Supabase. Viaja al navegador: lo que protege los datos son los permisos por fila |
 
 La clave secreta de Supabase no se usa en la app y no va en ningún fichero del repo.
+
+## Publicación
+
+Para desarrollar no hace falta. La web se publica sola: Cloudflare compila y sirve lo que llega a `main`, y da una URL de prueba a cada PR. Cómo funciona está en [docs/arquitectura.md](docs/arquitectura.md#publicación).
+
+Quien monte su propia copia necesita una cuenta de Cloudflare y un proyecto de Supabase, y en Cloudflare:
+
+- conectar su repo desde **Workers & Pages**, con el nombre que diga `name` en `wrangler.jsonc`;
+- poner `npm run build` como comando de compilación;
+- añadir las dos variables de arriba como variables de compilación, con los valores de su proyecto de Supabase.
 
 ## Qué leer primero
 

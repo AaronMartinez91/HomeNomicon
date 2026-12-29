@@ -17,7 +17,7 @@ HomeNomicon: web instalable para dos personas que apunta cosas del hogar. Proyec
 
 ## Tecnología
 
-- Web instalable (PWA): React + TypeScript + Vite. Datos, usuarios y fotos: Supabase. Alojamiento: Cloudflare Pages.
+- Web instalable (PWA): React + TypeScript + Vite. Datos, usuarios y fotos: Supabase. Alojamiento: Cloudflare Workers, que publica solo desde GitHub.
 - No se ha elegido librería visual: no añadas ninguna hasta que se decida el diseño.
 
 ## Estructura
