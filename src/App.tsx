@@ -1,50 +1,88 @@
-import { useEffect, useState } from 'react'
-import { readHousehold, type Household } from './core/household.ts'
+import { useEffect, type ComponentType } from 'react'
+import { Link, Navigate, Route, Routes } from 'react-router'
+import { clearCache } from './core/cache.ts'
+import { useHousehold, type Household } from './core/household.ts'
 import { LoginScreen } from './core/LoginScreen.tsx'
 import { signOut, useSession } from './core/session.ts'
+import { ImprovementsScreen } from './modules/improvements/ImprovementsScreen.tsx'
+
+type Module = {
+  path: string
+  label: string
+  Screen: ComponentType<{ household: Household }>
+}
+
+// Los apartados de la app. Añadir uno es añadir una línea aquí.
+const modules: Module[] = [
+  { path: 'mejoras', label: 'Mejoras', Screen: ImprovementsScreen },
+]
 
 function App() {
   const session = useSession()
+
+  useEffect(() => {
+    if (session === null) void clearCache()
+  }, [session])
 
   if (session === undefined) return null
   if (session === null) return <LoginScreen />
   return <Home key={session.user.id} />
 }
 
-// Pantalla provisional hasta que haya diseño y módulos: demuestra que la sesión
-// y la lectura del hogar funcionan.
+// Marco provisional, sin estilo, hasta que haya diseño: cabecera, menú y la
+// pantalla del apartado elegido.
 function Home() {
-  // undefined: leyendo; null: el usuario no tiene hogar.
-  const [household, setHousehold] = useState<Household | null>()
-  const [failed, setFailed] = useState(false)
-
-  useEffect(() => {
-    let current = true
-
-    readHousehold().then(
-      (found) => {
-        if (current) setHousehold(found)
-      },
-      () => {
-        if (current) setFailed(true)
-      },
-    )
-
-    return () => {
-      current = false
-    }
-  }, [])
+  const household = useHousehold()
+  const current = household.data
 
   return (
-    <main>
-      <h1>HomeNomicon</h1>
-      {household && <p>{household.name}</p>}
-      {household === null && (
-        <p role="alert">Tu usuario no pertenece a ningún hogar.</p>
-      )}
-      {failed && <p role="alert">No se ha podido leer el hogar.</p>}
-      <button onClick={() => void signOut()}>Salir</button>
-    </main>
+    <>
+      <header>
+        <Link to="/">HomeNomicon</Link>
+        <button onClick={() => void signOut()}>Salir</button>
+      </header>
+      <main>
+        {current && (
+          <Routes>
+            <Route index element={<Menu household={current} />} />
+            {modules.map(({ path, Screen }) => (
+              <Route
+                key={path}
+                path={path}
+                element={<Screen household={current} />}
+              />
+            ))}
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        )}
+        {current === null && (
+          <p role="alert">Tu usuario no pertenece a ningún hogar.</p>
+        )}
+        {household.isError && !current && (
+          <p role="alert">No se ha podido leer el hogar.</p>
+        )}
+        {household.isPending && household.isPaused && (
+          <p role="alert">Sin conexión.</p>
+        )}
+      </main>
+    </>
+  )
+}
+
+function Menu({ household }: { household: Household }) {
+  return (
+    <>
+      <h1>{household.name}</h1>
+      <nav>
+        <ul>
+          {modules.map(({ path, label }) => (
+            <li key={path}>
+              <Link to={`/${path}`}>{label}</Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </>
   )
 }
 

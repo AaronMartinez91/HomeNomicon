@@ -49,12 +49,15 @@ El registro está cerrado (`enable_signup` en `config.jsonc`), así que `seed.sq
 
 `fuera@example.com` sirve para comprobar que desde un hogar no se ve el otro.
 
+`seed.sql` deja además tres mejoras en «Casa de prueba», una en cada estado, y una en «Otra casa».
+
 ## Reglas de toda tabla
 
 - Cuelga de un hogar: lleva `household_id`.
 - Lleva `id` UUID (lo crea el cliente; el valor por defecto es para lo que se inserta a mano), `created_at`, `updated_at` con el disparador `private.set_updated_at()` y `deleted_at` para el borrado suave.
 - Permisos explícitos: se quita todo a `anon` y a `authenticated` y se concede solo lo que la app necesita.
-- Permisos por fila activados, con políticas que preguntan «¿es de mi hogar?» con `household_id in (select private.my_household_ids())`.
+- Si la app escribe en la tabla, el alta y el cambio se conceden columna a columna: nunca las fechas `created_at` y `updated_at`, ni `household_id` en el cambio. No se concede el borrado: se borra marcando `deleted_at`.
+- Permisos por fila activados, con políticas que preguntan «¿es de mi hogar?» con `household_id in (select private.my_household_ids())`. Las de cambio lo preguntan dos veces, para la fila de antes y para la de después (`using` y `with check`).
 - Un fichero de test en `tests/` por tabla, con lo que un miembro puede hacer y lo que no puede alguien de otro hogar.
 
 El test `tests/rls_enabled_test.sql` falla si alguna tabla de `public` se queda sin permisos por fila.
