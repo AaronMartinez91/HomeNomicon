@@ -4,7 +4,7 @@ Lo necesario para arrancar el proyecto en un PC nuevo. Si un cambio añade una v
 
 ## Qué hace falta
 
-- Node 22.19 o superior y npm. Se desarrolla con Node 26 LTS; la versión que usan las comprobaciones automáticas está en `.nvmrc`.
+- Node 22.22 o superior y npm. Se desarrolla con Node 26 LTS; la versión que usan las comprobaciones automáticas está en `.nvmrc`.
 - Git.
 - Docker (en Windows, Docker Desktop), encendido: la base de datos de desarrollo es una copia local de Supabase que corre dentro.
 
@@ -72,6 +72,7 @@ Quien monte su propia copia necesita una cuenta de Cloudflare y un proyecto de S
 - `docs/arquitectura.md`: cómo funciona hoy.
 - `docs/decisiones.md`: qué se decidió, cuándo y por qué.
 - `src/core/core.docs.md` y `supabase/README.md`: el núcleo y la base de datos.
+- `src/modules/<modulo>/<modulo>.docs.md`: la ficha del módulo que vayas a tocar.
 
 ## Notas privadas
 

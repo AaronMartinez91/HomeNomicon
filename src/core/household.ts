@@ -1,3 +1,4 @@
+import { useQuery } from '@tanstack/react-query'
 import { supabase } from './supabase.ts'
 
 export type Household = { id: string; name: string }
@@ -15,4 +16,9 @@ export async function readHousehold(): Promise<Household | null> {
 
   if (error) throw error
   return data
+}
+
+// data: undefined mientras no se sabe; null si el usuario no tiene hogar.
+export function useHousehold() {
+  return useQuery({ queryKey: ['household'], queryFn: readHousehold })
 }

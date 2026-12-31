@@ -18,6 +18,13 @@ Cada apartado (compra, compras grandes, pedidos, productos probados, regalos, me
 
 Esqueleto, mejoras, compra, productos probados, pedidos, compras grandes, regalos y datos de casa. «Mejoras» va primero porque es el módulo más simple y sirve para estrenar la base común.
 
+### Mejoras: una lista de ideas para la propia app (29-12-2026)
+
+Cada mejora tiene título, descripción opcional y estado: Pendiente, Hecha o Descartada. Cualquiera del hogar cambia o borra cualquiera, no se guarda quién la apuntó y lo más nuevo va arriba.
+
+- **Por qué:** descartar una idea no es lo mismo que hacerla, y conviene que quede apuntado.
+- **Descartado:** solo dos estados. Fotos, comentarios, prioridad y orden a mano no entran: pertenecen a otros apartados.
+
 ## Tecnología
 
 ### Web instalable (PWA) en vez de app nativa (27-12-2026)
@@ -43,6 +50,20 @@ Esqueleto, mejoras, compra, productos probados, pedidos, compras grandes, regalo
 
 No se añade ninguna librería de componentes ni de estilos hasta decidir el diseño.
 
+### TanStack Query para leer y escribir datos (29-12-2026)
+
+Todos los módulos leen y escriben con TanStack Query. Su caché se guarda en el navegador (`localStorage`) una semana como mucho y se borra al salir.
+
+- **Por qué:** da hecho lo que necesitan todos los módulos: caché, refresco al volver a la app, estados de carga y de error, y lectura sin conexión.
+- **Descartado:** código propio en el núcleo.
+
+### React Router para las direcciones (29-12-2026)
+
+Cada pantalla tiene su dirección.
+
+- **Por qué:** en la app instalada en Android, el botón atrás cierra la app si las pantallas no tienen dirección propia. Además, una pantalla se puede abrir o recargar directamente.
+- **Descartado:** código propio, y no tener direcciones.
+
 ### Cloudflare Workers para publicar (29-12-2026)
 
 La web son ficheros estáticos servidos por Cloudflare Workers, y Workers Builds los compila y publica desde GitHub.
@@ -67,7 +88,7 @@ Todo cuelga de un hogar. Cada tabla lleva permisos por fila, `id` UUID creado en
 
 ### Sin conexión: leer desde el principio, escribir se decidirá (27-12-2026)
 
-La lectura sin conexión entra desde el principio. Si también se puede marcar y editar sin conexión se decidirá después de usar de verdad la lista de la compra.
+La lectura sin conexión entra desde el principio: se enseña lo último leído. Escribir sin conexión no se puede: el intento falla y la pantalla avisa. Si también se podrá marcar y editar sin conexión se decidirá después de usar de verdad la lista de la compra.
 
 ### Base de desarrollo en local (28-12-2026)
 

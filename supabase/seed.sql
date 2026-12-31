@@ -73,3 +73,9 @@ insert into public.household_members (household_id, user_id) values
   ('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', '11111111-1111-4111-8111-111111111111'),
   ('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', '22222222-2222-4222-8222-222222222222'),
   ('bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb', '33333333-3333-4333-8333-333333333333');
+
+insert into public.improvements (household_id, title, description, status, created_at) values
+  ('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', 'Buscar en todos los apartados', 'Un solo buscador para toda la app.', 'pending', now() - interval '3 days'),
+  ('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', 'Modo oscuro', null, 'done', now() - interval '2 days'),
+  ('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', 'Avisos por correo', 'Descartada: nadie los quería.', 'discarded', now() - interval '1 day'),
+  ('bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb', 'Mejora de la otra casa', null, 'pending', now());
