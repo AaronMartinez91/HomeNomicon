@@ -129,7 +129,7 @@ Cloudflare está conectado al repo (Workers Builds) y publica sin que nadie lanc
 | Se sube cualquier otra rama | Instala, `npm run build` y `npx wrangler preview` | Una URL de prueba, que escribe en la PR |
 
 - **Qué se sirve:** solo los ficheros de `dist/`. No hay código de servidor.
-- **`wrangler.jsonc`:** dice qué carpeta se sirve y que cualquier dirección que no sea un fichero devuelve `index.html`; por eso se puede abrir o recargar `/mejoras` directamente. Su `name` tiene que ser el mismo que el del proyecto en Cloudflare, o la compilación falla.
+- **`wrangler.jsonc`:** dice qué carpeta se sirve y que cualquier dirección que no sea un fichero devuelve `index.html`; por eso se puede abrir o recargar `/mejoras` directamente. Su `name` tiene que ser el mismo que el del proyecto en Cloudflare, o la compilación falla. El bloque `previews` va vacío porque la URL de prueba usa los mismos ajustes que la web publicada, pero tiene que estar: sin él, `npx wrangler preview` falla y la rama se queda sin URL de prueba.
 - **Variables:** `VITE_SUPABASE_URL` y `VITE_SUPABASE_PUBLISHABLE_KEY` están puestas en Cloudflare como variables de compilación, con los valores del proyecto real de Supabase. Vite las incrusta en el código al compilar. No están en el repo.
 - **Versión de Node:** la de `.nvmrc`, la misma que usan las comprobaciones automáticas.
 - **Lo que no está en el repo:** la conexión con GitHub, los comandos y las variables viven en el panel de Cloudflare.
